@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishkumar Kalya — Backend Systems &amp; Applied AI</title>
+  <meta name="description" content="Portfolio of Krishkumar Kalya — building deterministic backend systems, tamper-evident ledgers, and sandboxed AI tooling." />
+  <link rel="canonical" href="https://krish3101.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:title" content="Krishkumar Kalya — Backend Systems &amp; Applied AI" />
+  <meta property="og:description" content="Deterministic backend systems, tamper-evident audit ledgers, and sandboxed AI tooling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://krish3101.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">krish3101</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <h1>Krishkumar Kalya</h1>
+      <p class="hero-lead">
+        I build deterministic backend systems, tamper-evident audit ledgers, and sandboxed AI tooling. I care about clear contracts, exact math, and software that fails safely rather than silently.
+      </p>
+      <div class="contact-links">
+        <a class="action-link primary" href="mailto:krishkalya31012005@gmail.com">krishkalya31012005@gmail.com</a>
+        <button type="button" class="copy-btn" data-copy-email>Copy email</button>
+        <a class="action-link" href="https://github.com/Krish3101" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="action-link" href="https://www.linkedin.com/in/krishkumar-kalya" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="projects-heading">Selected Projects</h2>
+        <button type="button" class="toggle-all-btn" id="toggle-all-drawers">Expand all diagrams</button>
+      </div>
+
+      <div class="project-list">
+        <article class="project-item">
+          <div class="project-top">
+            <div class="project-title-wrap">
+              <span class="project-num">01</span>
+              <h3 class="project-name">disputeledger</h3>
+            </div>
+            <a class="project-repo" href="https://github.com/Krish3101/disputeledger" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Multi-party supply-chain dispute case tracker backed by an append-only HMAC-SHA256 hash-chained audit log, role-scoped access for partners and arbiters, and offline tamper verification.
+          </p>
+          <div class="tag-row">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Node.js 24</span>
+            <span class="tag">Express 5</span>
+            <span class="tag">better-sqlite3</span>
+            <span class="tag">Zod</span>
+            <span class="tag">Vitest</span>
+          </div>
+          <details class="arch-drawer">
+            <summary>Architecture &amp; invariants</summary>
+            <div class="drawer-body">
+              <ul class="drawer-points">
+                <li><strong>Atomic state + ledger writes:</strong> Every dispute creation, evidence upload, and resolution updates live tables and appends a chained event inside a single SQLite transaction.</li>
+                <li><strong>Keyed chain verification:</strong> Computes <code>HMAC-SHA256(LEDGER_KEY, prevHash + "\n" + payload)</code> from a 64-zero genesis hash; <code>verifyLedger</code> and <code>npm run verify</code> flag <code>CHAIN_BROKEN</code>, <code>ROW_MISMATCH</code>, and <code>ORPHAN_ROW</code>.</li>
+                <li><strong>Auth &amp; contract surface:</strong> 12 REST endpoints validated with Zod, using <code>scrypt</code> password hashing, timing-safe comparisons, and server-side Bearer sessions.</li>
+              </ul>
+              <div class="diagram-wrap">
+                <p class="diagram-caption">Transaction &amp; Hash-Chain Flow</p>
+                <svg class="diagram-svg" viewBox="0 0 660 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="disputeledger transaction and HMAC-SHA256 hash chain diagram">
+                  <rect x="6" y="22" width="128" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="70" y="48" text-anchor="middle" font-size="11" fill="#1a1917">Partner / Arbiter</text>
+                  <text x="70" y="66" text-anchor="middle" font-size="9.5" fill="#5c5852">Zod + scrypt auth</text>
+
+                  <line x1="134" y1="53" x2="170" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="170,53 163,49 163,57" fill="#5c5852"/>
+
+                  <rect x="172" y="14" width="178" height="78" rx="4" fill="#f5e8e4" stroke="#a03e2a" stroke-width="1.2"/>
+                  <text x="261" y="38" text-anchor="middle" font-size="11" fill="#a03e2a">Single SQLite Tx</text>
+                  <text x="261" y="56" text-anchor="middle" font-size="9.5" fill="#1a1917">1. Mutate case / evidence</text>
+                  <text x="261" y="73" text-anchor="middle" font-size="9.5" fill="#1a1917">2. Append HMAC-SHA256</text>
+
+                  <line x1="350" y1="53" x2="386" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="386,53 379,49 379,57" fill="#5c5852"/>
+
+                  <rect x="388" y="22" width="114" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="445" y="47" text-anchor="middle" font-size="10.5" fill="#1a1917">Event Chain</text>
+                  <text x="445" y="66" text-anchor="middle" font-size="9" fill="#5c5852">00..0 → H1 → Hn</text>
+
+                  <line x1="502" y1="53" x2="536" y2="53" stroke="#5c5852" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <polygon points="536,53 529,49 529,57" fill="#5c5852"/>
+
+                  <rect x="538" y="22" width="116" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="596" y="47" text-anchor="middle" font-size="10.5" fill="#1a1917">verifyLedger</text>
+                  <text x="596" y="66" text-anchor="middle" font-size="9" fill="#5c5852">API + CLI replay</text>
+                </svg>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="project-item">
+          <div class="project-top">
+            <div class="project-title-wrap">
+              <span class="project-num">02</span>
+              <h3 class="project-name">trafficengine</h3>
+            </div>
+            <a class="project-repo" href="https://github.com/Krish3101/trafficengine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Time-versioned traffic enforcement rule engine that evaluates speed readings against the rule set active at <code>observedAt</code>, handles emergency exemptions, and persists immutable citations.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Java 21</span>
+            <span class="tag">Spring Boot 3.5</span>
+            <span class="tag">PostgreSQL 17</span>
+            <span class="tag">Flyway</span>
+            <span class="tag">Docker</span>
+            <span class="tag">JUnit 5 / Testcontainers</span>
+          </div>
+          <details class="arch-drawer">
+            <summary>Architecture &amp; invariants</summary>
+            <div class="drawer-body">
+              <ul class="drawer-points">
+                <li><strong>Pure-Java domain core:</strong> <code>SpeedRuleEngine</code>, <code>RuleCatalog</code>, and <code>RuleSet</code> carry zero Spring or database dependencies, resolving IST midnight rule boundaries deterministically.</li>
+                <li><strong>Exact arithmetic &amp; constraints:</strong> Uses <code>BigDecimal</code> mapped to PostgreSQL <code>numeric</code> (no floating-point drift) and database-level <code>CHECK (speed_kph &gt; speed_limit_kph)</code> on immutable citations.</li>
+                <li><strong>API &amp; verification:</strong> Exposes <code>POST /api/readings</code>, <code>GET /api/citations</code>, and <code>GET /api/analytics/summary</code> with RFC 9457 <code>ProblemDetail</code> errors, covered by JUnit 5, MockMvc, and Testcontainers suites.</li>
+              </ul>
+              <div class="diagram-wrap">
+                <p class="diagram-caption">Deterministic Rule Evaluation Pipeline</p>
+                <svg class="diagram-svg" viewBox="0 0 660 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="trafficengine time-versioned rule evaluation pipeline diagram">
+                  <rect x="6" y="22" width="132" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="72" y="47" text-anchor="middle" font-size="10.5" fill="#1a1917">POST /api/readings</text>
+                  <text x="72" y="66" text-anchor="middle" font-size="9.5" fill="#5c5852">Bean Validation</text>
+
+                  <line x1="138" y1="53" x2="172" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="172,53 165,49 165,57" fill="#5c5852"/>
+
+                  <rect x="174" y="14" width="166" height="78" rx="4" fill="#f5e8e4" stroke="#a03e2a" stroke-width="1.2"/>
+                  <text x="257" y="38" text-anchor="middle" font-size="10.5" fill="#a03e2a">SpeedRuleEngine</text>
+                  <text x="257" y="56" text-anchor="middle" font-size="9.5" fill="#1a1917">RuleCatalog(observedAt)</text>
+                  <text x="257" y="73" text-anchor="middle" font-size="9.5" fill="#1a1917">Exempt → BigDecimal tier</text>
+
+                  <line x1="340" y1="53" x2="376" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="376,53 369,49 369,57" fill="#5c5852"/>
+
+                  <rect x="378" y="22" width="132" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="444" y="47" text-anchor="middle" font-size="10.5" fill="#1a1917">PostgreSQL 17</text>
+                  <text x="444" y="66" text-anchor="middle" font-size="9.5" fill="#5c5852">Flyway + CHECK</text>
+
+                  <line x1="510" y1="53" x2="544" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="544,53 537,49 537,57" fill="#5c5852"/>
+
+                  <rect x="546" y="22" width="108" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="600" y="47" text-anchor="middle" font-size="10.5" fill="#1a1917">Analytics</text>
+                  <text x="600" y="66" text-anchor="middle" font-size="9.5" fill="#5c5852">Citations + JSON</text>
+                </svg>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="project-item">
+          <div class="project-top">
+            <div class="project-title-wrap">
+              <span class="project-num">03</span>
+              <h3 class="project-name">geoagent</h3>
+            </div>
+            <a class="project-repo" href="https://github.com/Krish3101/geoagent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Agentic geospatial assistant that turns plain-language GIS requests into downloadable OSM GeoJSON vectors and Sentinel-2 NDVI GeoTIFFs, streamed live over SSE inside strict compute budgets.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Python 3.12</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">PydanticAI</span>
+            <span class="tag">GeoPandas / OSMnx</span>
+            <span class="tag">STAC / Rasterio</span>
+            <span class="tag">Leaflet</span>
+          </div>
+          <details class="arch-drawer">
+            <summary>Architecture &amp; invariants</summary>
+            <div class="drawer-body">
+              <ul class="drawer-points">
+                <li><strong>Typed tool isolation:</strong> The LLM can invoke only three narrow tools—<code>resolve_area</code> (Nominatim, 1 req/s), <code>extract_vector</code> (up to 750 km² across 7 OSM layers), and <code>fetch_ndvi</code> (Sentinel-2 STAC lowest-cloud day, up to 25M pixels)—with no raw filesystem paths or arbitrary coordinates exposed.</li>
+                <li><strong>Bounded async execution:</strong> Tasks move through <code>queued → running → succeeded|failed</code> with a 300s timeout, max 6 model requests, max 8 tool calls, startup recovery for stuck jobs, and live progress via <code>/api/tasks/{id}/events</code>.</li>
+                <li><strong>Safe artifacts:</strong> Produces GeoJSON, clipped NDVI GeoTIFFs (<code>[-1, 1]</code> with BOA offset 1000), and PNG previews served behind path-traversal checks into a Leaflet map UI.</li>
+              </ul>
+              <div class="diagram-wrap">
+                <p class="diagram-caption">Bounded Agentic GIS Pipeline</p>
+                <svg class="diagram-svg" viewBox="0 0 660 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="geoagent bounded async agentic geospatial pipeline diagram">
+                  <rect x="6" y="22" width="124" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="68" y="47" text-anchor="middle" font-size="10.5" fill="#1a1917">FastAPI + SSE</text>
+                  <text x="68" y="66" text-anchor="middle" font-size="9.5" fill="#5c5852">Async task queue</text>
+
+                  <line x1="130" y1="53" x2="164" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="164,53 157,49 157,57" fill="#5c5852"/>
+
+                  <rect x="166" y="14" width="154" height="78" rx="4" fill="#f5e8e4" stroke="#a03e2a" stroke-width="1.2"/>
+                  <text x="243" y="38" text-anchor="middle" font-size="10.5" fill="#a03e2a">PydanticAI Loop</text>
+                  <text x="243" y="56" text-anchor="middle" font-size="9.5" fill="#1a1917">≤6 reqs · ≤8 tools</text>
+                  <text x="243" y="73" text-anchor="middle" font-size="9.5" fill="#1a1917">300s hard timeout</text>
+
+                  <line x1="320" y1="53" x2="354" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="354,53 347,49 347,57" fill="#5c5852"/>
+
+                  <rect x="356" y="14" width="150" height="78" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="431" y="36" text-anchor="middle" font-size="10" fill="#1a1917">3 Typed Tools</text>
+                  <text x="431" y="54" text-anchor="middle" font-size="9" fill="#5c5852">resolve_area (OSM)</text>
+                  <text x="431" y="69" text-anchor="middle" font-size="9" fill="#5c5852">extract_vector · ndvi</text>
+
+                  <line x1="506" y1="53" x2="540" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="540,53 533,49 533,57" fill="#5c5852"/>
+
+                  <rect x="542" y="22" width="112" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="598" y="47" text-anchor="middle" font-size="10" fill="#1a1917">Leaflet + Files</text>
+                  <text x="598" y="66" text-anchor="middle" font-size="9" fill="#5c5852">GeoJSON / TIFF</text>
+                </svg>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="project-item">
+          <div class="project-top">
+            <div class="project-title-wrap">
+              <span class="project-num">04</span>
+              <h3 class="project-name">text-to-sql</h3>
+            </div>
+            <a class="project-repo" href="https://github.com/Krish3101/text-to-sql" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Read-only natural language SQL query engine built with two-layer defense-in-depth—combining <code>sqlglot</code> AST allowlists with a C-level hardened SQLite sandbox.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Python 3.12</span>
+            <span class="tag">sqlglot</span>
+            <span class="tag">SQLite 3</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">pytest</span>
+          </div>
+          <details class="arch-drawer">
+            <summary>Architecture &amp; invariants</summary>
+            <div class="drawer-body">
+              <ul class="drawer-points">
+                <li><strong>Layer 1 — AST guardrails:</strong> Parses generated SQL with <code>sqlglot</code>, enforcing a single statement rooted in <code>SELECT</code> / set-ops, lexical CTE scoping, an explicit function allowlist, and blocking DML, DDL, <code>PRAGMA</code>, <code>ATTACH</code>, and cross-DB qualifiers.</li>
+                <li><strong>Layer 2 — Hardened SQLite sandbox:</strong> Opens with <code>?mode=ro</code>, <code>PRAGMA query_only=ON</code>, <code>SQLITE_LIMIT_ATTACHED=0</code>, C-level <code>set_authorizer</code>, a 3.0s <code>set_progress_handler</code> timeout, and a 1,000-row / 10 MB cap.</li>
+                <li><strong>Adversarial testing:</strong> Validated against 46+ categorized SQL injection and DoS attack vectors (<code>tests/attacks.yaml</code>) alongside a 20-question evaluation benchmark.</li>
+              </ul>
+              <div class="diagram-wrap">
+                <p class="diagram-caption">Two-Layer Query Sandbox</p>
+                <svg class="diagram-svg" viewBox="0 0 660 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="text-to-sql two-layer AST and SQLite sandbox diagram">
+                  <rect x="6" y="22" width="122" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="67" y="47" text-anchor="middle" font-size="10.5" fill="#1a1917">NL → SQL</text>
+                  <text x="67" y="66" text-anchor="middle" font-size="9.5" fill="#5c5852">OpenRouter LLM</text>
+
+                  <line x1="128" y1="53" x2="162" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="162,53 155,49 155,57" fill="#5c5852"/>
+
+                  <rect x="164" y="14" width="166" height="78" rx="4" fill="#f5e8e4" stroke="#a03e2a" stroke-width="1.2"/>
+                  <text x="247" y="37" text-anchor="middle" font-size="10.5" fill="#a03e2a">Layer 1: sqlglot AST</text>
+                  <text x="247" y="55" text-anchor="middle" font-size="9.2" fill="#1a1917">SELECT-only root</text>
+                  <text x="247" y="72" text-anchor="middle" font-size="9.2" fill="#1a1917">Fn allowlist · CTE scope</text>
+
+                  <line x1="330" y1="53" x2="364" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="364,53 357,49 357,57" fill="#5c5852"/>
+
+                  <rect x="366" y="14" width="164" height="78" rx="4" fill="#f5e8e4" stroke="#a03e2a" stroke-width="1.2"/>
+                  <text x="448" y="37" text-anchor="middle" font-size="10.5" fill="#a03e2a">Layer 2: SQLite C</text>
+                  <text x="448" y="55" text-anchor="middle" font-size="9.2" fill="#1a1917">mode=ro · set_authorizer</text>
+                  <text x="448" y="72" text-anchor="middle" font-size="9.2" fill="#1a1917">3.0s timeout · 1k rows</text>
+
+                  <line x1="530" y1="53" x2="560" y2="53" stroke="#5c5852" stroke-width="1.2"/>
+                  <polygon points="560,53 553,49 553,57" fill="#5c5852"/>
+
+                  <rect x="562" y="22" width="92" height="62" rx="4" fill="#faf8f4" stroke="#1a1917" stroke-width="1.2"/>
+                  <text x="608" y="47" text-anchor="middle" font-size="10" fill="#1a1917">Result</text>
+                  <text x="608" y="66" text-anchor="middle" font-size="9" fill="#5c5852">≤10 MB UI</text>
+                </svg>
+              </div>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="more-work" aria-labelledby="more-work-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="more-work-heading">More Projects</h2>
+      </div>
+      <div class="more-list">
+        <div class="more-item">
+          <h3 class="more-title">
+            <a href="https://github.com/Krish3101/exoplanet-detection" target="_blank" rel="noopener noreferrer">AI-Enabled Detection of Exoplanets ↗</a>
+          </h3>
+          <span class="more-meta">Python · FastAPI · Streamlit · XGBoost</span>
+          <p class="more-desc">
+            Processed 24,758 TESS light curves through rolling sigma-clipping, Savitzky-Golay detrending, and Box Least Squares transit search into a 4-class XGBoost classifier (5-fold GroupKFold by <code>TIC_ID</code>): 95.1% accuracy, 88.7% F1, 0.964 macro ROC-AUC, and 8.6 ms/target inference.
+          </p>
+        </div>
+        <div class="more-item">
+          <h3 class="more-title">
+            <a href="https://github.com/Krish3101/farmland" target="_blank" rel="noopener noreferrer">farmland ↗</a>
+          </h3>
+          <span class="more-meta">Python 3.12 · FastAPI · PostGIS · Docker</span>
+          <p class="more-desc">
+            Repairs malformed India-region spreadsheet GPS coordinates in PostGIS (<code>clean_corner()</code>), builds convex-hull polygons inside a GiST-indexed materialized view, logs invalid geometries separately, and serves RFC 7946 GeoJSON endpoints.
+          </p>
+        </div>
+        <div class="more-item">
+          <h3 class="more-title">
+            <a href="https://github.com/Krish3101/croprisk" target="_blank" rel="noopener noreferrer">croprisk ↗</a>
+          </h3>
+          <span class="more-meta">FastAPI · SQLAlchemy · React · Tailwind</span>
+          <p class="more-desc">
+            Full-stack prototype scoring 5-day weather forecasts into deterministic per-crop risk ratings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="skills-heading">Technical Stack</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <p>Java (21), Python (3.12), SQL, TypeScript, CUDA C/C++</p>
+        </div>
+        <div class="skill-group">
+          <h3>Backend &amp; Persistence</h3>
+          <p>Spring Boot, FastAPI, Express, PostgreSQL, PostGIS, SQLite, Flyway, SQLAlchemy, REST APIs, Zod</p>
+        </div>
+        <div class="skill-group">
+          <h3>Data, ML &amp; Geospatial</h3>
+          <p>PydanticAI, sqlglot, XGBoost, Scikit-Learn, Pandas, NumPy, SciPy, GeoPandas, OSMnx, Rasterio, STAC, Leaflet</p>
+        </div>
+        <div class="skill-group">
+          <h3>Testing &amp; Infrastructure</h3>
+          <p>JUnit 5, MockMvc, Testcontainers, Vitest, Supertest, pytest, Docker, Linux, Git, Postman</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials" aria-labelledby="credentials-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="credentials-heading">Education &amp; Certifications</h2>
+      </div>
+
+      <div class="edu-block">
+        <div class="edu-top">
+          <p class="edu-school">MIT ADT University — School of Computing, Pune</p>
+          <span class="edu-date">Expected May 2027</span>
+        </div>
+        <p class="edu-detail">B.Tech in Computer Science and Engineering</p>
+      </div>
+
+      <ul class="cert-list">
+        <li class="cert-item">
+          <div>
+            <span class="cert-name">Responsible &amp; Safe AI Systems</span>
+            <span class="cert-issuer"> — NPTEL</span>
+          </div>
+          <span class="cert-right">Jul–Oct 2026</span>
+        </li>
+        <li class="cert-item">
+          <div>
+            <span class="cert-name">GPU Programming Specialization</span>
+            <span class="cert-issuer"> — Johns Hopkins University / Coursera</span>
+          </div>
+          <span class="cert-right">
+            <span>Sep 2026</span>
+            <a href="https://coursera.org/verify/specialization/HTAAE8HSWF04" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </span>
+        </li>
+        <li class="cert-item">
+          <div>
+            <span class="cert-name">Generative AI for Data Analysts Specialization</span>
+            <span class="cert-issuer"> — IBM / Coursera</span>
+          </div>
+          <span class="cert-right">
+            <span>Sep 2026</span>
+            <a href="https://coursera.org/verify/specialization/BL32RYC7RNNE" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </span>
+        </li>
+        <li class="cert-item">
+          <div>
+            <span class="cert-name">Neural Networks &amp; Deep Learning · Improving Deep Neural Networks</span>
+            <span class="cert-issuer"> — DeepLearning.AI / Coursera</span>
+          </div>
+          <span class="cert-right">Jan–Apr 2026</span>
+        </li>
+        <li class="cert-item">
+          <div>
+            <span class="cert-name">Networking Basics</span>
+            <span class="cert-issuer"> — Cisco Networking Academy</span>
+          </div>
+          <span class="cert-right">Apr 2025</span>
+        </li>
+        <li class="cert-item">
+          <div>
+            <span class="cert-name">Data Structures (UC San Diego) · Java Programming (Duke University)</span>
+            <span class="cert-issuer"> — Coursera</span>
+          </div>
+          <span class="cert-right">Feb 2025</span>
+        </li>
+        <li class="cert-item">
+          <div>
+            <span class="cert-name">Computational Thinking for Problem Solving</span>
+            <span class="cert-issuer"> — University of Pennsylvania / Coursera</span>
+          </div>
+          <span class="cert-right">
+            <span>Dec 2023</span>
+            <a href="https://coursera.org/verify/BRRU4XDWX3VQ" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <footer id="contact" class="site-footer" aria-labelledby="contact-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="contact-heading">Contact</h2>
+      </div>
+      <div class="contact-links">
+        <a class="action-link primary" href="mailto:krishkalya31012005@gmail.com">krishkalya31012005@gmail.com</a>
+        <button type="button" class="copy-btn" data-copy-email>Copy email</button>
+        <a class="action-link" href="https://github.com/Krish3101" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="action-link" href="https://www.linkedin.com/in/krishkumar-kalya" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+      <p class="footer-meta">Pune, India</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
